@@ -1,0 +1,24 @@
+{
+  "name": "x-migrate",
+  "version": "0.1.0",
+  "description": "Export and import X (Twitter) follows and bookmarks between accounts by driving the browser you already signed in to - no second browser, no password, no third-party service.",
+  "author": {
+    "name": "yuwen",
+    "url": "https://github.com/yuwen773"
+  },
+  "homepage": "https://github.com/yuwen773/x-migrate",
+  "repository": "https://github.com/yuwen773/x-migrate",
+  "license": "MIT",
+  "keywords": [
+    "x",
+    "twitter",
+    "migration",
+    "bookmarks",
+    "follows",
+    "cdp",
+    "browser-automation"
+  ],
+  "skills": [
+    "./skill"
+  ]
+}

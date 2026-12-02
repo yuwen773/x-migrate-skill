@@ -1,0 +1,24 @@
+{
+  "name": "yuwen773",
+  "owner": {
+    "name": "yuwen",
+    "url": "https://github.com/yuwen773"
+  },
+  "description": "Skills for driving the browser you already signed in to.",
+  "plugins": [
+    {
+      "name": "x-migrate",
+      "source": "./",
+      "description": "Export and import X (Twitter) follows and bookmarks between accounts by driving the browser you already signed in to - no second browser, no password, no third-party service.",
+      "category": "automation",
+      "keywords": [
+        "x",
+        "twitter",
+        "migration",
+        "bookmarks",
+        "follows",
+        "cdp"
+      ]
+    }
+  ]
+}
