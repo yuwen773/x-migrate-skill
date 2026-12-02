@@ -7,6 +7,17 @@ All notable changes to this skill. The format follows
 
 ### Fixed - every one of these was silent
 
+- **A JSON input file crashed the importer.** Other exporters spell the handle
+  `screen_name` or `handle`; the importer only understood `username` and raised
+  a KeyError on a file that looked perfectly reasonable. The handle is
+  normalised now.
+- **A `relationship` object was read as "not following".** Records of that
+  shape were dropped from the import, so accounts that should have been
+  followed were skipped in silence.
+- **One of X's own "cannot be bookmarked" messages never matched.** The pattern
+  escaped its dot twice, which in the browser means a literal backslash, so
+  `Hmm...this page` slipped through. The pattern now lives in one constant,
+  shared by the browser code and the tests, so the two cannot drift.
 - **The export hook captured 0 accounts while the page plainly loaded them.**
   Scripts registered with `Page.addScriptToEvaluateOnNewDocument` live as long
   as the tab does, so a hook left behind by an earlier buggy export ran first
@@ -45,6 +56,23 @@ All notable changes to this skill. The format follows
   including one for "an older hook already claimed the page".
 - `verify` re-reads the destination account without writing anything, so a
   ledger full of errors can be checked without re-clicking.
+
+### Repository
+
+- The skill now lives in its own repository: `skill/` is the installable
+  payload, the repository root carries the README, license, changelog and the
+  Claude Code plugin manifest.
+- `tests/test_cli_offline.py` - 22 offline checks for the importer's
+  decisions. No browser, no network, no account; they run in CI.
+- `scripts/build_skill.py` - validates the skill and builds the `.skill`
+  package. Self-contained: CI does not depend on a tool in someone's home
+  directory.
+- `.github/workflows/ci.yml` - Ubuntu and Windows, Python 3.8 and 3.12, Node 22.
+- `tests/check-no-secrets.sh` - fails the build on credential-shaped strings,
+  tracked migration state, or Chrome profile material.
+- `examples/` - a replay of a real migration and a reproducible demo that
+  needs no account.
+- `install.ps1` alongside `install.sh`; Windows is where this was built.
 
 ## [0.1.0]
 
