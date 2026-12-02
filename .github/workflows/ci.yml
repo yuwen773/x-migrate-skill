@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The export hook is the part that cannot be reviewed by reading it: it
+      # parses X's GraphQL responses. This replays recorded payload shapes
+      # through the code that ships and asserts on the result.
+      - name: Export hook self-check
+        run: node skill/scripts/test-hook.mjs
+
+      # The importer's decisions - what is pending, what counts as unavailable,
+      # what the report says - all offline, no browser, no account.
+      - name: Offline CLI regression tests
+        run: python tests/test_cli_offline.py
+        env:
+          PYTHONUTF8: "1"
+
+      - name: Python syntax check
+        run: python -m compileall -q skill/scripts tests
+
+      - name: No secrets in tracked files
+        run: bash tests/check-no-secrets.sh
+
+  package:
+    name: package the skill
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and build the distributable
+        run: python scripts/build_skill.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: x-migrate-skill
+          path: dist/*.skill
