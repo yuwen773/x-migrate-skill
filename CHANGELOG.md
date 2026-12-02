@@ -81,6 +81,7 @@ All notable changes to this skill. The format follows
 - `examples/demo.gif` - the hero demo, recorded from the real demo output.
   `examples/demo.tape` (vhs) and `examples/record-demo-gif.py` (Pillow) both
   re-record it; neither needs an account.
+- The skill is listed on skills.sh: `skills.sh/yuwen773/x-migrate-skill`.
 - The README carries a skills.sh badge and a `npx skills add` one-liner next
   to the clone-and-install path.
 - `tests/check-no-secrets.sh` now checks every `@handle` and `x.com/<handle>`

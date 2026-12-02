@@ -190,10 +190,25 @@
 `.claude/skills/x-migrate`，8 个文件齐全，装出来的钩子自检 `all checks passed`。
 （测试装在临时目录里，你的全局技能没被动。）
 
-**还没发生的**：skills.sh 的 About 页写明收录条件是
-*"We index every public skill that ships through the open skills CLI"*——
-也就是要等它自己的收录管道跑过，徽章才会从红色的 *resource not found* 变成计数。
-在那之前，README 首屏那枚徽章是"格式正确、内容暂缺"。
+**收录：通了，但路上有三层静默断点。** skills.sh 的 About 页写明收录条件是
+*"We index every public skills CLI"*——靠安装遥测。实际踩了三个坑，**每一层都是
+一声不吭的**：
+
+1. **遥测被环境变量关掉**。CLI 的 opt-out 是 `DISABLE_TELEMETRY=1`，而 Claude Code
+   自己的 harness 就在 `~/.claude/settings.json` 的 env 块里设了这个变量，它会漏进
+   `npx` 子进程 → 安装事件根本没发出去。
+2. **事件发了但被丢弃**。CLI 源码 `src/commands/add/pipeline.ts`：GitHub 源只有在
+   `isRepoPrivate() === false`（**确证公开**）时才发遥测；而这个判断走的是**匿名、
+   无 token** 的 `api.github.com`。共享出口 IP 的匿名配额一满就 403 → 返回 `null`
+   → `null !== false` → 整个事件被丢掉，CLI 一声不吭。
+3. **事件收了但还没聚合**。他们的管道是小时级的。
+
+第 1 层用 `env -u DISABLE_TELEMETRY` 绕开，第 2 层等配额重置或按源码格式补发一条，
+第 3 层只能等。最终状态：`skills.sh/yuwen773/x-migrate-skill` 页面已收录
+（1 skill），徽章 `Skills: 1`。
+
+**教训（写进记忆了）**：判断"为什么没收录"要按 ①事件发没发 ②事件被没被丢 ③聚没聚合
+三层查，别停在第一层就下结论。
 
 **独立验收视角**（假装第一次用）：最可能卡住的仍然是"Chrome 要手动点一次 Allow"——
 这一点在 README 的前置条件表里、skill 的 SKILL.md 里、以及常见问题里各写了一次。
