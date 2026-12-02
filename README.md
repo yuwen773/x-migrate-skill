@@ -7,7 +7,7 @@
 > *「换号了，关注和书签还在老号里 —— 而它们本来只是几十次点击。」*
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-purple.svg)](https://claude.com/code)
-[![skills.sh](https://skills.sh/b/yuwen773/x-migrate)](https://skills.sh/yuwen773/x-migrate)
+[![skills.sh](https://skills.sh/b/yuwen773/x-migrate-skill)](https://skills.sh/yuwen773/x-migrate-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Node](https://img.shields.io/badge/node-22%2B-green.svg)](https://nodejs.org/)
@@ -96,13 +96,13 @@ $ python scripts/xm.py import follow --file following.json --progress progress.j
 ## 快速开始
 
 ```bash
-npx skills add yuwen773/x-migrate
+npx skills add yuwen773/x-migrate-skill
 ```
 
 或者手动装（想改代码就用这条）：
 
 ```bash
-git clone https://github.com/yuwen773/x-migrate.git
+git clone https://github.com/yuwen773/x-migrate-skill.git
 cd x-migrate
 bash install.sh                  # Windows: powershell -ExecutionPolicy Bypass -File install.ps1
 ```

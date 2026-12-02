@@ -84,7 +84,9 @@ All notable changes to this skill. The format follows
   tweet ids had survived the earlier masking in `references/` and
   `examples/real-run.md`; they are now placeholders.
 
-## [0.1.0]
+## [0.1.0] - 2026-12-02
+
+See [RELEASE-NOTES.md](RELEASE-NOTES.md) for the story behind this release.
 
 - First working version: export following and bookmarks, import follows and
   bookmarks with resumable progress, rate-limit-safe pacing, multi-profile

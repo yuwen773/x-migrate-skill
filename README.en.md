@@ -7,7 +7,7 @@
 > *「You switched accounts. Your follows and bookmarks did not come with you — and they were only ever a few dozen clicks away.»*
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-purple.svg)](https://claude.com/code)
-[![skills.sh](https://skills.sh/b/yuwen773/x-migrate)](https://skills.sh/yuwen773/x-migrate)
+[![skills.sh](https://skills.sh/b/yuwen773/x-migrate-skill)](https://skills.sh/yuwen773/x-migrate-skill)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Node](https://img.shields.io/badge/node-22%2B-green.svg)](https://nodejs.org/)
@@ -84,13 +84,13 @@ The full replay of a real migration is in
 ## Quick start
 
 ```bash
-npx skills add yuwen773/x-migrate
+npx skills add yuwen773/x-migrate-skill
 ```
 
 Or install from source (if you want to change the code):
 
 ```bash
-git clone https://github.com/yuwen773/x-migrate.git
+git clone https://github.com/yuwen773/x-migrate-skill.git
 cd x-migrate
 bash install.sh                  # Windows: powershell -ExecutionPolicy Bypass -File install.ps1
 ```

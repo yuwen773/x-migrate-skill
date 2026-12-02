@@ -85,7 +85,7 @@
 （打磨前 7 / 6 / 0，中途 10 / 3 / 0）。
 
 三个 WARN 全部清掉了（见第 7 节补记）：demo 视觉产物 + 录制脚本入库、`npx skills add`
-一行安装、skills.sh 徽章。徽章和一行安装指向 `yuwen773/x-migrate`——**仓库一发布就生效，
+一行安装、skills.sh 徽章。徽章和一行安装指向 `yuwen773/x-migrate-skill`——**仓库一发布就生效，
 现在还指不到**；README 里的 `git clone` 地址同样如此。
 
 ## 5. 差距清单
@@ -175,8 +175,8 @@
   把 `examples/demo-output.txt` 逐行打字机式渲染成 GIF。**内容是真实输出**：导出钩子
   读一份录制报文，CLI 从一份合成账本里挑出待办的那几条。234 帧 / 96 KB。
   同时入库 `examples/demo.tape`（vhs 格式），两条路都能重录。
-- **`npx skills add` 一行安装**与 **skills.sh 徽章**：加在 `npx skills add yuwen773/x-migrate`
-  与 `https://skills.sh/b/yuwen773/x-migrate`。**这两个地址在仓库发布前指不到东西**——
+- **`npx skills add` 一行安装**与 **skills.sh 徽章**：加在 `npx skills add yuwen773/x-migrate-skill`
+  与 `https://skills.sh/b/yuwen773/x-migrate-skill`。**这两个地址在仓库发布前指不到东西**——
   README 里原有的 `git clone` 地址同样如此。发布当天自动生效，不用再改。
 
 诚实说明：徽章与一行安装现在只是**格式正确、尚未落地**的链接；本机没有 `npx skills`
