@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to this skill. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Fixed - every one of these was silent
+
+- **The export hook captured 0 accounts while the page plainly loaded them.**
+  Scripts registered with `Page.addScriptToEvaluateOnNewDocument` live as long
+  as the tab does, so a hook left behind by an earlier buggy export ran first
+  and claimed the "already installed" flag. The hook now carries a version and
+  takes over instead of deferring. A real run went from 0 to 31 accounts, and
+  the 31 matched another tool's export exactly, in the same order.
+- **A tweet page that had not painted was recorded as "gone".** 31 of 39
+  bookmarks marked "deleted" were alive and had never been saved, and the
+  verdict was permanent. Only X's own wording now marks something unavailable;
+  everything else stays retryable.
+- **A successful click was recorded as a failure.** The button label and the
+  bookmark icon lag behind the write, so 3 follows and 18 bookmarks were logged
+  as errors when every one had gone through. Both importers now reload the
+  page and read the stored state before calling something an error.
+- **An account was recorded as "unavailable" because its page was slow.** That
+  verdict is permanent and silently drops a real follow.
+- **`--limit N` capped the raw file, not the pending list.** On a resumed run
+  the first N entries are the ones already done, so a limited run did nothing.
+- **`verify` listed every account as "not following"** because the label was
+  split on "@" without trimming, leaving a trailing space in the key.
+
+### Changed
+
+- Rate limits are documented as a **daily budget**, not only a gap between
+  actions: a 60s pace still trips once the day's quota is spent.
+- A rate limit now exits with code 2 and says to wait and to use a *longer*
+  delay. The old message suggested shortening it, which is exactly wrong.
+- `report` shows X's own sentence for the items it could not act on
+  ("from a suspended account", "limits who can view their posts").
+- The capture hook is documented as tied to the **target**, not the CDP
+  session - the previous note had it backwards.
+
+### Added
+
+- `node scripts/test-hook.mjs` - 24 checks against recorded payload shapes,
+  including one for "an older hook already claimed the page".
+- `verify` re-reads the destination account without writing anything, so a
+  ledger full of errors can be checked without re-clicking.
+
+## [0.1.0]
+
+- First working version: export following and bookmarks, import follows and
+  bookmarks with resumable progress, rate-limit-safe pacing, multi-profile
+  Chrome support.

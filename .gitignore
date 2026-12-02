@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node
+node_modules/
+
+# Build output
+dist/
+*.skill
+
+# Never commit account data or migration state.
+# A progress file lists the accounts you follow and the bookmarks you saved;
+# exports and reports contain the same. Keep them in ~/.x-migrate/.
+progress/
+work/
+*.progress.json
+export_following.json
+bookmarks.csv
+following.json
+bookmarks-export.csv
+migration-report.md
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
