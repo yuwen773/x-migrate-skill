@@ -7,6 +7,7 @@
 > *「换号了，关注和书签还在老号里 —— 而它们本来只是几十次点击。」*
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-purple.svg)](https://claude.com/code)
+[![skills.sh](https://skills.sh/b/yuwen773/x-migrate)](https://skills.sh/yuwen773/x-migrate)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Node](https://img.shields.io/badge/node-22%2B-green.svg)](https://nodejs.org/)
@@ -15,6 +16,16 @@
 **用你已经登录的浏览器，把关注和书签搬到另一个账号：慢到不被限流，断了能续，每一条都能回读核对。**
 
 [它解决什么问题](#它解决什么问题) · [效果示例](#效果示例) · [快速开始](#快速开始) · [触发方式](#触发方式) · [它和同类有什么不同](#它和同类有什么不同) · [安全边界](#安全边界) · [验证与测试](#验证与测试)
+
+</div>
+
+---
+
+<div align="center">
+
+![x-migrate demo](examples/demo.gif)
+
+<sub>真实输出录制：<code>examples/record-demo-gif.py</code>（无需账号，可随时重录）</sub>
 
 </div>
 
@@ -83,6 +94,12 @@ $ python scripts/xm.py import follow --file following.json --progress progress.j
 ---
 
 ## 快速开始
+
+```bash
+npx skills add yuwen773/x-migrate
+```
+
+或者手动装（想改代码就用这条）：
 
 ```bash
 git clone https://github.com/yuwen773/x-migrate.git
@@ -213,9 +230,12 @@ x-migrate/                     ← 仓库根
 │   ├── test_cli_offline.py    导入侧离线回归（22 项）
 │   └── check-no-secrets.sh    凭据 / 账号数据扫描
 ├── examples/
-│   ├── real-run.md            一次真实迁移的完整回放
-│   ├── demo-hook.mjs          把真实报文喂给真实钩子
-│   └── record-demo.sh         重新生成 demo-output.txt
+│   ├── demo.gif                首屏那段演示（真实输出录制）
+│   ├── demo.tape               它的 vhs 录制脚本
+│   ├── record-demo-gif.py      重录 GIF（无需账号）
+│   ├── record-demo.sh          重新生成 demo-output.txt
+│   ├── demo-hook.mjs           把真实报文喂给真实钩子
+│   └── real-run.md             一次真实迁移的完整回放
 ├── scripts/build_skill.py     校验 + 打包成 .skill
 ├── install.sh / install.ps1   安装脚本
 └── .github/workflows/ci.yml   CI
@@ -238,6 +258,7 @@ node skill/scripts/test-hook.mjs    # 24 项：导出钩子
 python tests/test_cli_offline.py    # 22 项：导入侧判定
 python scripts/build_skill.py       # 校验 + 打包
 bash tests/check-no-secrets.sh      # 凭据 / 账号数据扫描
+python examples/record-demo-gif.py  # 重录首屏 GIF（需要 Pillow）
 ```
 
 导入侧没有自动化测试（那要真账号），所以用 `verify` 做**回读式**独立复核：

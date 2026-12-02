@@ -7,6 +7,7 @@
 > *「You switched accounts. Your follows and bookmarks did not come with you — and they were only ever a few dozen clicks away.»*
 
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-purple.svg)](https://claude.com/code)
+[![skills.sh](https://skills.sh/b/yuwen773/x-migrate)](https://skills.sh/yuwen773/x-migrate)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![Node](https://img.shields.io/badge/node-22%2B-green.svg)](https://nodejs.org/)
@@ -15,6 +16,16 @@
 **Move follows and bookmarks between X accounts through the browser you already signed in to — slow enough not to get rate limited, resumable when it breaks, and every single action re-read back afterwards.**
 
 [What it solves](#what-it-solves) · [Example](#example) · [Quick start](#quick-start) · [Triggers](#triggers) · [How it differs](#how-it-differs) · [Safety](#safety) · [Tests](#tests)
+
+</div>
+
+---
+
+<div align="center">
+
+![x-migrate demo](examples/demo.gif)
+
+<sub>Recorded from real output: <code>examples/record-demo-gif.py</code> (no account needed, re-recordable)</sub>
 
 </div>
 
@@ -71,6 +82,12 @@ The full replay of a real migration is in
 ---
 
 ## Quick start
+
+```bash
+npx skills add yuwen773/x-migrate
+```
+
+Or install from source (if you want to change the code):
 
 ```bash
 git clone https://github.com/yuwen773/x-migrate.git
@@ -158,7 +175,7 @@ x-migrate/
 │   ├── scripts/               ← xm.py CLI, cdp.py client, cdp-bridge.mjs, test-hook.mjs
 │   └── references/            ← setup.md, rate-limits.md, formats.md
 ├── tests/                     ← offline regression tests and a secret scan
-├── examples/                  ← a real migration replay and a reproducible demo
+├── examples/                  ← the hero GIF, its recording scripts, a real migration replay
 ├── scripts/build_skill.py     ← validate and package
 └── .github/workflows/ci.yml
 ```
@@ -180,6 +197,7 @@ node skill/scripts/test-hook.mjs    # 24 checks: the export hook
 python tests/test_cli_offline.py    # 22 checks: the importer's decisions
 python scripts/build_skill.py       # validate + package
 bash tests/check-no-secrets.sh      # credential and account-data scan
+python examples/record-demo-gif.py  # re-record the hero GIF (needs Pillow)
 ```
 
 The importer has no automated tests (that would need a real account), so it is checked

@@ -73,6 +73,11 @@ All notable changes to this skill. The format follows
 - `examples/` - a replay of a real migration and a reproducible demo that
   needs no account.
 - `install.ps1` alongside `install.sh`; Windows is where this was built.
+- `examples/demo.gif` - the hero demo, recorded from the real demo output.
+  `examples/demo.tape` (vhs) and `examples/record-demo-gif.py` (Pillow) both
+  re-record it; neither needs an account.
+- The README carries a skills.sh badge and a `npx skills add` one-liner next
+  to the clone-and-install path.
 
 ## [0.1.0]
 
