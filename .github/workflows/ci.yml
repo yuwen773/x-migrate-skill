@@ -13,8 +13,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python: ["3.8", "3.12"]
+        include:
+          # ubuntu-latest is Ubuntu 26.04 now, and its tool cache no longer
+          # carries Python 3.8. The oldest version we claim to support still
+          # gets tested - just on the image that still has it.
+          - { os: ubuntu-22.04, python: "3.8" }
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: windows-latest, python: "3.8" }
+          - { os: windows-latest, python: "3.12" }
     steps:
       - uses: actions/checkout@v4
 
