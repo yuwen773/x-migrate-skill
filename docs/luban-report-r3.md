@@ -164,6 +164,12 @@
 `tests/check-no-secrets.sh`、`scripts/build_skill.py`、`.github/workflows/ci.yml`、
 `examples/record-demo.sh`。下一个维护者（包括未来的你）直接继承。
 
+**发布后才发现的一处结构性错误**：payload 原本放在 `skill/`（单数）。`npx skills`
+当时确实能发现它（靠兜底扫描），但它**不在** `skills.sh` / `npx skills` 文档列出的
+57 个容器目录里——也就是说那个 skills.sh 徽章可能永远解析不出内容。已挪到
+`skills/x-migrate/`（文档规定的 `skills/<name>/SKILL.md` 平面布局），一行安装与
+徽章从此走标准路径。
+
 **独立验收视角**（假装第一次用）：最可能卡住的仍然是"Chrome 要手动点一次 Allow"——
 这一点在 README 的前置条件表里、skill 的 SKILL.md 里、以及常见问题里各写了一次。
 

@@ -30,7 +30,7 @@ jobs:
       # parses X's GraphQL responses. This replays recorded payload shapes
       # through the code that ships and asserts on the result.
       - name: Export hook self-check
-        run: node skill/scripts/test-hook.mjs
+        run: node skills/x-migrate/scripts/test-hook.mjs
 
       # The importer's decisions - what is pending, what counts as unavailable,
       # what the report says - all offline, no browser, no account.
@@ -40,7 +40,7 @@ jobs:
           PYTHONUTF8: "1"
 
       - name: Python syntax check
-        run: python -m compileall -q skill/scripts tests
+        run: python -m compileall -q skills/x-migrate/scripts tests
 
       - name: No secrets in tracked files
         run: bash tests/check-no-secrets.sh

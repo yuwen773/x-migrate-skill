@@ -170,7 +170,8 @@ can see the copy.
 
 ```
 x-migrate/
-├── skill/                     ← what gets installed into ~/.claude/skills/x-migrate/
+├── skills/x-migrate/          ← what gets installed into ~/.claude/skills/x-migrate/
+│   │                           (the layout skills.sh and npx skills expect)
 │   ├── SKILL.md               ← the agent-facing instructions (triggers live here)
 │   ├── scripts/               ← xm.py CLI, cdp.py client, cdp-bridge.mjs, test-hook.mjs
 │   └── references/            ← setup.md, rate-limits.md, formats.md
@@ -193,7 +194,7 @@ State lives outside the repository, so your real account data is never pushed:
 ## Tests
 
 ```bash
-node skill/scripts/test-hook.mjs    # 24 checks: the export hook
+node skills/x-migrate/scripts/test-hook.mjs    # 24 checks: the export hook
 python tests/test_cli_offline.py    # 22 checks: the importer's decisions
 python scripts/build_skill.py       # validate + package
 bash tests/check-no-secrets.sh      # credential and account-data scan
@@ -215,7 +216,7 @@ windows, and a frozen renderer never answers `Runtime.evaluate`. Fix:
 profile ("Failed to find browser context"). Reuse an existing x.com tab there — the
 tool does this automatically and restores the page afterwards.
 
-**An export comes back empty.** Run `node skill/scripts/test-hook.mjs` first. If it
+**An export comes back empty.** Run `node skills/x-migrate/scripts/test-hook.mjs` first. If it
 passes, the parsing is fine and the problem is installation: hooks registered with
 `Page.addScriptToEvaluateOnNewDocument` live as long as the tab does, so the hook
 carries a version and takes over from any older one left behind.

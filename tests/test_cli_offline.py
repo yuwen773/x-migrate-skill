@@ -27,7 +27,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(os.path.dirname(HERE), "skill")
+SKILL = os.path.join(os.path.dirname(HERE), "skills", "x-migrate")
 sys.path.insert(0, os.path.join(SKILL, "scripts"))
 
 import xm  # noqa: E402

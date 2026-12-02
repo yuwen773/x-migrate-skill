@@ -3,7 +3,7 @@
 //
 //   node examples/demo-hook.mjs
 //
-// The hook source is read out of skill/scripts/xm.py, so this exercises the
+// The hook source is read out of skills/x-migrate/scripts/xm.py, so this exercises the
 // code that actually ships.
 
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const XM = path.join(HERE, '..', 'skill', 'scripts', 'xm.py');
+const XM = path.join(HERE, '..', 'skills', 'x-migrate', 'scripts', 'xm.py');
 
 const src = fs.readFileSync(XM, 'utf8');
 const hook = src.match(/^HOOK = r"""([\s\S]*?)"""$/m)[1];

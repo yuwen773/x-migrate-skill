@@ -102,5 +102,5 @@
 ```bash
 bash examples/record-demo.sh      # 重新生成 examples/demo-output.txt
 python tests/test_cli_offline.py  # 22 项导入侧回归检查
-node skill/scripts/test-hook.mjs  # 24 项导出钩子检查
+node skills/x-migrate/scripts/test-hook.mjs  # 24 项导出钩子检查
 ```

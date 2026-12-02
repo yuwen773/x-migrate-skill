@@ -11,7 +11,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$HERE")"
-SKILL="$ROOT/skill"
+SKILL="$ROOT/skills/x-migrate"
 OUT="$HERE/demo-output.txt"
 
 export PYTHONUTF8=1

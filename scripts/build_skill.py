@@ -17,7 +17,7 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-SKILL_DIR = os.path.join(ROOT, "skill")
+SKILL_DIR = os.path.join(ROOT, "skills", "x-migrate")
 DIST = os.path.join(ROOT, "dist")
 
 PROBLEMS = []
@@ -72,15 +72,15 @@ def main():
     print("structure")
     skill_md = os.path.join(SKILL_DIR, "SKILL.md")
     if not os.path.isfile(skill_md):
-        fail("skill/SKILL.md is missing")
+        fail("skills/x-migrate/SKILL.md is missing")
         return 1
-    ok("skill/SKILL.md exists")
+    ok("skills/x-migrate/SKILL.md exists")
 
     for rel in ("scripts/xm.py", "scripts/cdp.py", "scripts/cdp-bridge.mjs",
                 "scripts/test-hook.mjs", "references/setup.md",
                 "references/rate-limits.md", "references/formats.md"):
         if not os.path.isfile(os.path.join(SKILL_DIR, rel)):
-            fail("skill/%s is missing" % rel)
+            fail("skills/x-migrate/%s is missing" % rel)
     if not PROBLEMS:
         ok("every script and reference is present")
 
@@ -110,7 +110,7 @@ def main():
     print("hygiene")
     for name_ in ("README.md", "CHANGELOG.md", "README.en.md"):
         if os.path.isfile(os.path.join(SKILL_DIR, name_)):
-            fail("skill/%s must not live inside the skill - it is noise in the "
+            fail("skills/x-migrate/%s must not live inside the skill - it is noise in the "
                  "agent's context window" % name_)
     if not any(os.path.isfile(os.path.join(SKILL_DIR, n))
                for n in ("README.md", "CHANGELOG.md")):

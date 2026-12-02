@@ -14,7 +14,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$source = Join-Path $here "skill"
+$source = Join-Path $here "skills\x-migrate"
 
 if (-not (Test-Path $source)) {
     Write-Error "skill\ not found next to install.ps1"

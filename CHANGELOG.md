@@ -59,6 +59,9 @@ All notable changes to this skill. The format follows
 
 ### Repository
 
+- The payload moved from `skill/` to `skills/x-migrate/`. That is the layout
+  `skills.sh` and `npx skills` scan, so the one-line install and the badge
+  both work on the standard path instead of relying on a fallback.
 - The skill now lives in its own repository: `skill/` is the installable
   payload, the repository root carries the README, license, changelog and the
   Claude Code plugin manifest.

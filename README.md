@@ -215,7 +215,8 @@ python scripts/xm.py verify  --following following.json --bookmarks bookmarks.cs
 
 ```
 x-migrate/                     ← 仓库根
-├── skill/                     ← 安装进 ~/.claude/skills/x-migrate/ 的部分
+├── skills/x-migrate/          ← 安装进 ~/.claude/skills/x-migrate/ 的部分
+│   │                           （这个路径是 skills.sh / npx skills 的标准位置）
 │   ├── SKILL.md               给 Agent 看的说明书（触发条件写在这里）
 │   ├── scripts/
 │   │   ├── xm.py              CLI：profiles / export / import / verify / report
@@ -254,7 +255,7 @@ x-migrate/                     ← 仓库根
 ## 验证与测试
 
 ```bash
-node skill/scripts/test-hook.mjs    # 24 项：导出钩子
+node skills/x-migrate/scripts/test-hook.mjs    # 24 项：导出钩子
 python tests/test_cli_offline.py    # 22 项：导入侧判定
 python scripts/build_skill.py       # 校验 + 打包
 bash tests/check-no-secrets.sh      # 凭据 / 账号数据扫描
@@ -279,7 +280,7 @@ report`，并在遇到限流时停下来告诉你，而不是把失败说成成�
 （"Failed to find browser context"）。改用那个 profile 里已有的标签页，工具会自动这么做，
 用完把原来的页面还回去。
 
-**导出的结果说没抓到东西。** 先跑 `node skill/scripts/test-hook.mjs`：通过了就说明解析没问题，
+**导出的结果说没抓到东西。** 先跑 `node skills/x-migrate/scripts/test-hook.mjs`：通过了就说明解析没问题，
 是安装的问题。钩子注册用的 `Page.addScriptToEvaluateOnNewDocument` **跟着标签页活一辈子**，
 旧版本留下的钩子会先占位，工具因此给钩子加了版本号、新版本强制接管。
 
