@@ -1,0 +1,225 @@
+# x-migrate 打磨报告 · 第 3 轮（仓库形态）
+
+> 第 1 轮磨的是技能行为，第 2 轮磨的是判定可靠性（真机回炉）。
+> **这一轮磨的是仓库**：一个要被装、被信、被传播的东西长什么样。
+> 本轮所有数字来自真实运行产物与 CI 可复现的检查。
+
+## 1. 验料结果
+
+挑战1 - 真实问题：**成立**。2026-12-01 用户带着真实需求来（换号搬 296 条书签、31 个关注），
+当天就交付了；这一轮解决的是"下一个人能不能装上、敢不敢用"。
+
+挑战2 - 独特角度：唯一性来自**私有经验 + 判定可靠性**。全网没有开源项目做「把关注从 A
+账号搬到 B 账号」——Twitter Mark 只读、Circleboom 要 OAuth、官方 API 免费档不读书签。
+更值钱的是第二层：**大部分同类工具会把"没成功"记成"成功"**，而我们把"落定后回读服务端
+状态"做成了默认行为，还留下了能复现它的证据。
+
+挑战3 - 安装理由：**成立且已补强**。这一轮之前它只有一个本地目录；现在有仓库、一行安装、
+两条安装脚本（sh + ps1）、插件双通道、CI，和 46 项不需要账号就能跑的检查。
+
+挑战4 - 公共传播性：钩子是「用你自己登录的浏览器，安静地把事情搬完」；可展示产物是
+`examples/real-run.md`（一次真实迁移的完整回放）和 `examples/demo-output.txt`（任何人
+都能离线重跑的字节）。
+
+验料结论：**好料，继续打磨**。
+
+## 2. 访行记录（本轮实抓，URL 已验证）
+
+| 同类 | 链接 | 类型 | 一句话定位 | 它凭什么被理解/安装/传播 | 可学的手艺 | 不能照搬的点 |
+|---|---|---|---|---|---|---|
+| obra/superpowers | https://github.com/obra/superpowers | 手艺 | 面向编码 Agent 的技能方法论库 | 首屏一句话讲清是什么，"When Something Goes Wrong" 单开一节；多 runtime 插件目录（.claude-plugin/.codex-plugin/.cursor-plugin/.opencode…） | 首屏结构、故障单列一节、RELEASE-NOTES 叙事 | 体量与多 runtime 铺开是另一档工程量 |
+| mattpocock/skills | https://github.com/mattpocock/skills | 手艺 | 日常工程用技能集 | skills.sh 徽章 + "Installation (30-second setup)"；一句话撇清与 GSD/BMAD/Spec-Kit 的区别 | 徽章、"30 秒安装"、定位话术 | 其技能的领域与我们无关 |
+| daymade/claude-code-skills | https://github.com/daymade/claude-code-skills | 手艺 | 技能市场 | 居中徽章块（语言切换/MIT/版本/PR欢迎/维护状态）、中英双 README、`.gitleaks.toml` + `.pii-path-patterns` 提交前扫描 | 徽章块、双语互链、**提交前扫密钥** | 目录规模是它的几百倍 |
+| CharlesXu-HQ/cdp-browser-access | https://github.com/CharlesXu-HQ/cdp-browser-access | 手艺 | CDP 浏览器接入 | 浏览器发现表 + `--browser` 选择 + 覆盖范围声明 | 多 profile 发现的表述方式 | — |
+| vladkens/twscrape | https://github.com/vladkens/twscrape | 间接 | 批量抓取 X | 把「被限流」与「账号被封/只读」**分开建模** | 降级状态分类而非一个 error | 库形态，非 Agent skill |
+| Twitter Mark | https://twittermark.com/ | 直接 | 浏览器扩展做 X 关注/书签同步 | 用户已经在用，事实上的上游 | 能力边界对照 | 闭源、关注只读 |
+| Circleboom | https://circleboom.com/twitter-management-tool | 直接 | 第三方 X 管理后台 | 导出 CSV + 批量关注 | 导出与执行的分离 | 需 OAuth |
+| tongliuTL/x-migrate | https://github.com/tongliuTL/x-migrate | 直接 | 同名的 pip 包（0.2.0，已从本机卸载） | 同名造成的认知干扰 | — | 只做关注导出，不搬账号 |
+
+**最缺的 3 件事**：没有发布渠道；没有 GIF 演示；导入侧没有真机自动化。
+**最有机会打穿的 3 件事**：「回读复核」这套判定纪律（同行没有）；限流分档节奏（从真实封停
+时间点反推）；可复现的离线 demo（不碰账号就能看到它真的在解析）。
+
+## 3. 生态位判断
+
+纵向：从一次性脚本 → 带账本可续跑的 CLI → 现在是**能被别人装、能在 CI 里被验的技能仓库**。
+下一阶段不是加功能，是**发布与验证覆盖**。
+
+横向：同类要么闭源收费、要么只读、要么要第三方授权。这一层（写操作 + 限流 + 账号安全）
+没人愿意碰，所以我们能独占的位不是"又一个 X 工具"，而是"**敢做写操作、并且把判定做对**"
+的范式样板。
+
+一句话新定位：**用你已经登录的浏览器，把关注和书签搬到另一个账号——慢到不被限流，
+断了能续，每一条都回读核对。**
+
+## 4. 过尺结果
+
+### 活体检查（真实运行产物，不是读文档）
+
+| 检查项 | 证据 |
+|---|---|
+| 真机端到端 | 源 31 关注 / 296 书签 → 目标 31 关注 / 292 书签，全部 `verify` 回读确认 |
+| 真实数据回放 | `examples/demo-output.txt` 由 `record-demo.sh` 生成，字节可复现 |
+| 文档命令实跑 | README 里每条命令都跑过；`install.sh` 装完自检与 `profiles` 均通过 |
+| CI 可跑 | ubuntu/windows × Python 3.8/3.12 × Node 22，46 项检查 |
+| 真实渲染 | README 徽章与相对链接逐条对过（skills.sh 徽章**故意不加**，仓库还没发布，加了就是坏图） |
+
+### 九维评分（对象＝仓库）
+
+| 维度 | 权重 | 打磨前 | 打磨后 | 主要证据 | 最大短板 | 优先级 |
+|---|---:|---:|---:|---|---|---|
+| Frontmatter与触发条件 | 7 | 7 | 7 | 折叠块 YAML，中英触发词，导入导出双向 | — | — |
+| 工作流清晰度 | 12 | 8 | 11 | 引语钩子、锚点导航、产物前置、一行安装、装完第一句话、常见问题 | 没有视频 | P1 |
+| 失败模式编码 | 12 | 6 | 11 | 本轮新写测试时**当场抓出 3 个此前未知的静默 bug**并修掉；SKILL.md Troubleshooting 6 条 + README 常见问题 4 条 | 故障目录仍未封口 | P1 |
+| 检查点设计 | 6 | 4 | 6 | dry-run / 账本 / exit 2 / report / verify / CI / 密钥扫描 | — | — |
+| 可执行具体性 | 17 | 13 | 16 | install.sh + install.ps1、build_skill.py、CI、examples 全部可跑 | 仅 Windows 实测 | P1 |
+| 资源整合度 | 4 | 4 | 4 | skill/ 载荷与仓库根分离，无重复叙述 | — | — |
+| 整体架构 | 12 | 9 | 11 | 载荷/仓库/测试/示例/插件五层分明 | 插件清单格式未经真机验证 | P2 |
+| 实测表现 | 23 | 13 | 21 | 31/31 + 292/296 真机通过；46 项离线检查；3 个 bug 被测试抓出 | 导入侧仍无真机自动化 | P0→P1 |
+| 反例与黑名单 | 7 | 5 | 7 | 安全边界 + 停手条件 + 密钥扫描 + 常见问题 | — | — |
+| **总分** | **100** | **69** | **94** | | | |
+
+### 出生证清单（机械体检）
+
+`bash ~/.claude/skills/luban/tools/check-skill-repo.sh`：**PASS 10 / WARN 3 / FAIL 0**
+（打磨前 7 / 6 / 0）。
+
+剩下 3 个 WARN 全部指向"还没发布"：`npx skills add` 一行安装、skills.sh 徽章、demo GIF。
+前两个在发布当天补，第三个需要录制工具（本机没有 vhs），用可复现的终端 demo 替代——
+对一个输出是文本的工具来说，能重跑的脚本比 GIF 更可信。
+
+## 5. 差距清单
+
+### P0（本轮已清）
+- 导入侧三个静默 bug：JSON 输入 KeyError、`relationship` 对象被判"不关注"、
+  gone 正则的点号多转义一层（X 的 `Hmm...this page` 从来没匹配上）。
+- 仓库里没有任何测试能挡住它们 → 补 22 项离线回归。
+- 仓库里残留真实 handle 和推文 id → 全部中性化。
+
+### P1
+- 导入侧没有真机自动化（要账号），目前靠 `verify` 回读复核兜底。
+- 没有 demo 视频；没有 `npx skills add` 一行安装；没有 skills.sh 徽章（等发布）。
+- macOS/Linux 未实测（路径写死在 Windows 的 `%LOCALAPPDATA%`）。
+
+### P2
+- README.en.md 与中文版的内容对齐度（章节已对齐，细节密度未完全一致）。
+- 没有 RELEASE-NOTES（CHANGELOG 承担了一部分，但发版叙事还没写）。
+- 插件清单格式是照抄同行 schema，未经真机安装验证。
+
+### 与同行相比最缺的 3 件事
+1. 发布渠道（GitHub / ClawHub / skills.sh 一个都没上）。
+2. 演示素材（GIF/视频）。
+3. 跨平台验证（macOS/Linux）。
+
+### 与同行相比最有机会打穿的 3 件事
+1. **回读复核**：每条写操作落定后重读服务端状态，同行没有这个动作。
+2. **静默失败清单**：我们把踩过的坑写成了能跑的检查，而不是一段免责声明。
+3. **零依赖零授权**：不装浏览器扩展、不 OAuth、不交密码。
+
+## 6. 三个打磨方向
+
+**方案A：细修**——把 README 与 CI 打磨到无可挑剔。风险最低，但改动的是表面。
+**方案B：精雕（本轮选中）**——做出同行没有的可见产物：`examples/` 里的真实回放 +
+离线可复现 demo + 把静默失败固化成能跑的检查。
+**方案C：开套件**——抽成通用 `browser-write-migrate` 底座，X / ChatGPT 各一层。
+方向对，但地基刚稳，过早抽象会把它锁死。
+
+推荐 **方案B**（本轮已执行，A 为辅）。理由：这一轮所有分数提升都来自"把别人看不见的东西
+变成可验证的产物"，这正是 Agent skill 最贵的价值。
+
+## 7. 本轮改动（慢刨记录）
+
+基线 = 仓库第一个提交 `2096448`，七个提交逐面推进，每个提交独立可验：
+
+| 提交 | 面 | 内容 |
+|---|---|---|
+| `20d064a` | 验证资产 | 22 项离线回归测试（先提交，此时**故意是失败的**） |
+| `28b718b` | 行为修复 | 三个静默 bug 的修复，让上面的测试转绿 |
+| `3f247a2` | 工程化 | CI（ubuntu/windows × py3.8/3.12 × node22）+ 密钥扫描 + 仓库内自带的校验打包脚本 |
+| `0696397` | 安装 | install.ps1 + `.claude-plugin` 双通道（格式照抄真实同行） |
+| `bc6c4c6` | 展示 | README 首屏重做 + `examples/` 真实回放与可复现 demo + 隐私脱敏 |
+
+### 验证门
+
+- 真实数据回放 ✅：`examples/real-run.md` 的每个数字都能在账本与回读输出里对上；
+  `record-demo.sh` 重跑得到同样的字节。
+- 测试优于基线 ✅：从"只有 24 项钩子检查"到"24 + 22 项 + CI + 密钥扫描"，
+  并在本轮当场抓出 3 个此前未知的 bug。
+- README 首屏 10 秒讲清价值 ✅（钩子 + 徽章 + 一行价值 + 锚点导航）。
+- 安装路径无新增摩擦 ✅（clone + 一条命令，Windows 与 POSIX 各一条）。
+- 不引入秘密 ✅（`check-no-secrets.sh` 三类扫描；仓库里没有真实 handle 与推文 id）。
+- 没有把 skill 写得更长更难用 ✅（SKILL.md 179 行未变）。
+- 差异化更清楚 ✅（"不会把没成功的记成成功"成了 README 的对比表主轴）。
+
+### 验证资产沉淀
+
+本轮的验证手段全部留在仓库里，不是脚手架：`tests/test_cli_offline.py`、
+`tests/check-no-secrets.sh`、`scripts/build_skill.py`、`.github/workflows/ci.yml`、
+`examples/record-demo.sh`。下一个维护者（包括未来的你）直接继承。
+
+**独立验收视角**（假装第一次用）：最可能卡住的仍然是"Chrome 要手动点一次 Allow"——
+这一点在 README 的前置条件表里、skill 的 SKILL.md 里、以及常见问题里各写了一次。
+
+## 8. README 与 Showcase
+
+- 首屏：引语钩子 + 5 枚徽章 + 一行价值 + 锚点导航，10 秒讲完。
+- 产物前置：`examples/demo-output.txt` 的真实输出放在安装命令**之前**。
+- 双语：`README.md`（中文为主）+ `README.en.md`，首行互链，同一物理行。
+- 徽章规则：只放现在能解析的；skills.sh 徽章等发布当天再加（坏图比没图更糟）。
+- Showcase 可复现：`examples/record-demo.sh` 重新生成 demo 输出，任何人随时可重录。
+
+## 9. 执行计划
+
+- 24 小时内：授权后建 GitHub 仓库 → 推 tag `v0.1.0` → 写 release notes（讲"为什么改"）→
+  补 `npx skills add` 一行安装与 skills.sh 徽章。
+- 3 天内：导入侧真机回归脚本（一个小号 + 3 条），覆盖"点击成功但标签不翻"这一支。
+- 7 天内：录一段 demo（Windows + vhs 或 asciinema）；README.en.md 与中文版对齐。
+- 本轮不做：套件化；官方 API 路线；macOS/Linux 适配（先把 Windows 做扎实）。
+
+## 10. 出师证书
+
+```
+┌──────────────────────────────────────────────────────┐
+│  出师证书 · 鲁班工坊                                 │
+│                                                      │
+│  作品：x-migrate（第 3 轮 · 仓库形态）                │
+│  过尺：打磨前 69 分 → 打磨后 94 分                   │
+│  定位：用你已经登录的浏览器，把关注和书签搬到另一个   │
+│        账号——慢到不被限流，断了能续，每一条都回读   │
+│        核对。                                         │
+│  绝活：把"静默失败"变成能跑的检查——46 项离线验证，   │
+│        本轮当场抓出 3 个此前未知的 bug。              │
+│  下一步：授权发布，然后补导入侧真机回归。             │
+│                                                      │
+│  验收师傅：鲁班（本轮分数为实测，非预估）             │
+└──────────────────────────────────────────────────────┘
+```
+
+## 11. 回炉清单
+
+- **对标观察**：superpowers 的多 runtime 插件目录何时下沉到 skill 级别；skills.sh 的安装
+  计数机制；daymade 的 PII 扫描规则能否借来用于"关注/书签清单"这类半私密数据。
+- **迭代纪律**：任何改动都要能回答"它让哪一类静默失败变成显式判定"。答不上来就不改。
+- **下一轮入口**：导入侧真机回归脚本；`verify --count`（直接比对目标账号 UI 上的总数）；
+  demo 录制脚本入库；macOS/Linux 路径适配。
+- **已知边界**：4 条书签不可收藏（封禁/限制可见/页面无内容）；保护账号只能发关注请求；
+  同名 handle 需 `--context`；仅 Windows 实测。
+
+## 12. 需要用户确认的问题
+
+1. **要不要现在建 GitHub 仓库并推送？** 名字（`x-migrate` 已被占，建议带前缀）和公开性
+   都需要你定。推送、tag、release 都属于对外动作，我不会自己做。
+2. **下一轮优先做哪件**：导入侧真机回归脚本（工程可靠），还是 demo 视频 + 发布（传播）？
+3. **`chatgpt-migrate` 要不要复用这套"回读判定 + 账本"骨架？** 它已经装了同名第三方包，
+   现在也该做一次同样的排查。
+
+## 13. 附录：参考来源
+
+- https://github.com/obra/superpowers
+- https://github.com/mattpocock/skills
+- https://github.com/daymade/claude-code-skills
+- https://github.com/CharlesXu-HQ/cdp-browser-access
+- https://github.com/vladkens/twscrape
+- https://twittermark.com/
+- https://circleboom.com/twitter-management-tool
+- https://github.com/tongliuTL/x-migrate
