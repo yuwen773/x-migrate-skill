@@ -149,7 +149,7 @@ function check(name, actual, expected) {
   }
 }
 
-const HANDLES = ['iwishuagain', 'WakeAlen', '0xMilkRabbit', 'zcdamowang', 'magpie_router'];
+const HANDLES = ['alpha_account', 'bravo_account', 'charlie_x', 'delta_account', 'echo_ops'];
 
 console.log('following export');
 {
@@ -159,7 +159,7 @@ console.log('following export');
   const users = Object.values(win.__xmUsers || {});
   check('captured every handle', users.map((u) => u.username), HANDLES);
   check('kept the timeline order', users.map((u) => u.username), HANDLES);
-  check('kept the display name', users[0].name, 'IWISHUAGAIN');
+  check('kept the display name', users[0].name, 'ALPHA_ACCOUNT');
   check('read followers from relationship_counts', users[0].followers, 10);
   check('read the id', users[0].id, '1000');
   check('read is_blue_verified', users[0].verified, true);
