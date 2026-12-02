@@ -59,6 +59,8 @@ All notable changes to this skill. The format follows
 
 ### Repository
 
+- CI runs Python 3.8 on `ubuntu-22.04`: `ubuntu-latest` is Ubuntu 26.04 now and
+  its tool cache no longer carries 3.8.
 - The payload moved from `skill/` to `skills/x-migrate/`. That is the layout
   `skills.sh` and `npx skills` scan, so the one-line install and the badge
   both work on the standard path instead of relying on a fallback.

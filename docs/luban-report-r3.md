@@ -170,6 +170,31 @@
 `skills/x-migrate/`（文档规定的 `skills/<name>/SKILL.md` 平面布局），一行安装与
 徽章从此走标准路径。
 
+### 发布实录（2026-12-02 下午）
+
+发布不是终点，是第一次拿到陌生人的视角。按"发出去 → 回头验 → 修"走了一遍，
+抓到的三个问题都不是代码 bug，但每一个都会让外面的人装不上：
+
+1. **目录结构不在生态标准里**。`npx skills` 当时确实能在 `skill/`（单数）里发现技能，
+   但那是兜底扫描的功劳——`skill/` **不在**它文档列出的 57 个容器目录中，
+   而 skills.sh 的收录管道未必用同一套兜底。已挪到 `skills/x-migrate/`
+   （文档规定的 `skills/<name>/SKILL.md` 平面布局）。
+2. **CI 红了，但和代码无关**：`ubuntu-latest` 现在是 Ubuntu 26.04，它的 tool cache
+   里已经没有 Python 3.8，`setup-python` 直接报 *The version 3.8 was not found*。
+   把最老版本钉到 `ubuntu-22.04`，五个 job 全绿。
+3. **仓库里还躺着 9 个真实 handle 和 2 个真实推文 id**（上一轮只脱敏了测试脚本，
+   漏了 `references/` 和 `examples/real-run.md`）。已换成占位名，并把"handle 必须在
+   允许名单上"写进密钥扫描——闸门本身也验过：塞一个真 handle 进去，扫描退出码 1。
+
+**一键安装端到端实测**：`npx skills add yuwen773/x-migrate-skill` 装到了
+`.claude/skills/x-migrate`，8 个文件齐全，装出来的钩子自检 `all checks passed`。
+（测试装在临时目录里，你的全局技能没被动。）
+
+**还没发生的**：skills.sh 的 About 页写明收录条件是
+*"We index every public skill that ships through the open skills CLI"*——
+也就是要等它自己的收录管道跑过，徽章才会从红色的 *resource not found* 变成计数。
+在那之前，README 首屏那枚徽章是"格式正确、内容暂缺"。
+
 **独立验收视角**（假装第一次用）：最可能卡住的仍然是"Chrome 要手动点一次 Allow"——
 这一点在 README 的前置条件表里、skill 的 SKILL.md 里、以及常见问题里各写了一次。
 
