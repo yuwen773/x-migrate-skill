@@ -614,6 +614,23 @@ FOLLOW_JS = r"""
 })()
 """
 
+# One pattern, two runtimes. The page text is matched inside the browser and
+# the same rule is asserted by tests/test_cli_offline.py - keeping them in one
+# place stops the two from drifting, and that drift is how a live bookmark
+# ended up filed as "deleted".
+#
+# Escaping note: this is a raw string, so the pattern reaches the browser
+# with one backslash before the dot - a literal dot, which is what X's
+# "Hmm...this page" contains. It used to carry two backslashes here, which
+# the browser read as a literal backslash, so that branch never matched
+# anything and a deleted tweet could slip through.
+BOOKMARK_GONE_RE = (
+    r"This Post was deleted|This post is gone|This post is from a suspended account"
+    r"|limits who can view their posts|You.re unable to view this post"
+    r"|Hmm\.this page|page doesn.t exist"
+)
+# The same rule, compiled for the offline tests, so there is still one source.
+BOOKMARK_GONE_RE_SEARCH = re.compile(BOOKMARK_GONE_RE)
 BOOKMARK_JS = r"""
 (() => {
   const doClick = %s;
@@ -621,7 +638,8 @@ BOOKMARK_JS = r"""
   const body = (document.body ? document.body.innerText : '');
   const alerts = Array.from(document.querySelectorAll('[role="alert"]')).map((n) => n.innerText).join(' ');
   const hay = body + ' ' + alerts;
-  const why = (body.match(/(This Post was deleted|This post is gone|This post is from a suspended account|limits who can view their posts|You.re unable to view this post|Hmm\\.this page|page doesn.t exist)/) || [])[0] || '';
+  const goneRe = new RegExp(%s);
+  const why = (body.match(goneRe) || [])[0] || '';
   const out = {
     state: b ? b.getAttribute('data-testid') : null,
     gone: !!why,
@@ -647,7 +665,20 @@ def read_following_file(path):
         users = data["users"] if isinstance(data, dict) else data
         out = []
         for u in users:
-            out.append({"username": u} if isinstance(u, str) else u)
+            if isinstance(u, str):
+                u = {"username": u}
+            elif isinstance(u, dict):
+                u = dict(u)
+                if not (u.get("username") or "").strip():
+                    # Other exporters spell the handle differently. Normalise it
+                    # to "username" here, or the importer hits a KeyError on a
+                    # file that looks perfectly reasonable.
+                    for key in ("screen_name", "screenName", "handle", "user_name"):
+                        val = u.get(key)
+                        if isinstance(val, str) and val.strip():
+                            u["username"] = val.strip().lstrip("@")
+                            break
+            out.append(u)
         return [u for u in out if _is_you_follow(u)]
     # CSV (Twitter Mark's following export)
     out = []
@@ -672,6 +703,17 @@ def _is_you_follow(rec):
                 return v.strip().lower() == "true"
             return bool(v)
     rel = rec.get("relationship")
+    if isinstance(rel, dict):
+        # Some exporters put the flags in an object. A relationship blob with
+        # no explicit flag says nothing, so the record is kept - treating it
+        # as "not following" silently drops real accounts from the import.
+        for key in ("following", "you_follow", "youFollow"):
+            if key in rel:
+                v = rel[key]
+                if isinstance(v, str):
+                    return v.strip().lower() == "true"
+                return bool(v)
+        return True
     if rel:
         return str(rel).strip().lower() == "you_follow"
     return True
@@ -848,7 +890,7 @@ def cmd_import_bookmark(args):
         for _ in range(14):
             time.sleep(1.2)
             try:
-                st = cdp.evaluate(tab, BOOKMARK_JS % "false")
+                st = cdp.evaluate(tab, BOOKMARK_JS % ("false", json.dumps(BOOKMARK_GONE_RE)))
             except Exception:
                 continue
             if st.get("state") or st.get("gone") or st.get("rate"):
@@ -863,7 +905,7 @@ def cmd_import_bookmark(args):
         elif st.get("state") == "bookmark":
             clicked = False
             try:
-                clicked = cdp.evaluate(tab, BOOKMARK_JS % "true").get("clicked")
+                clicked = cdp.evaluate(tab, BOOKMARK_JS % ("true", json.dumps(BOOKMARK_GONE_RE))).get("clicked")
             except Exception:
                 pass
             if not clicked:
@@ -872,7 +914,7 @@ def cmd_import_bookmark(args):
                 for _ in range(14):
                     time.sleep(1.0)
                     try:
-                        after = cdp.evaluate(tab, BOOKMARK_JS % "false")
+                        after = cdp.evaluate(tab, BOOKMARK_JS % ("false", json.dumps(BOOKMARK_GONE_RE)))
                     except Exception:
                         continue
                     if after.get("rate"):
@@ -889,7 +931,7 @@ def cmd_import_bookmark(args):
                         cdp.navigate(tab, r["url"])
                         for _ in range(10):
                             time.sleep(1.0)
-                            again = cdp.evaluate(tab, BOOKMARK_JS % "false")
+                            again = cdp.evaluate(tab, BOOKMARK_JS % ("false", json.dumps(BOOKMARK_GONE_RE)))
                             if again.get("rate"):
                                 raise RateLimited(again.get("snippet", ""))
                             if again.get("state"):
