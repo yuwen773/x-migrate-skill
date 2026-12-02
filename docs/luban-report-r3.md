@@ -96,6 +96,12 @@
 - 仓库里没有任何测试能挡住它们 → 补 22 项离线回归。
 - 仓库里残留真实 handle 和推文 id → 全部中性化。
 
+> **补记（漏网的那部分）**：上面这条第一轮只脱敏了测试脚本，漏了
+> `references/formats.md`、`references/setup.md` 和 `examples/real-run.md`——
+> 9 个真实 handle 和 2 个真实推文 id 还在仓库里。现已全部换成占位名，
+> 并把"handle 必须在允许名单上"写进 `tests/check-no-secrets.sh`，CI 每次推送都会拦。
+> 闸门本身也验过：塞一个真 handle 进去，扫描确实 FAIL（退出码 1）。
+
 ### P1
 - 导入侧没有真机自动化（要账号），目前靠 `verify` 回读复核兜底。
 - macOS/Linux 未实测（路径写死在 Windows 的 `%LOCALAPPDATA%`）。

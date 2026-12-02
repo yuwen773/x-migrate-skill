@@ -78,6 +78,11 @@ All notable changes to this skill. The format follows
   re-record it; neither needs an account.
 - The README carries a skills.sh badge and a `npx skills add` one-liner next
   to the clone-and-install path.
+- `tests/check-no-secrets.sh` now checks every `@handle` and `x.com/<handle>`
+  in the tracked files against an allowlist of placeholders, and rejects
+  numbers long enough to be real tweet ids. Nine real handles and two real
+  tweet ids had survived the earlier masking in `references/` and
+  `examples/real-run.md`; they are now placeholders.
 
 ## [0.1.0]
 

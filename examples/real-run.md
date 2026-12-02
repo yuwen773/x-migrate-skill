@@ -1,7 +1,7 @@
 # 一次真实迁移的完整回放
 
 > 这份记录来自 2026-12-01 到 2026-12-02 的一次真实账号迁移：
-> 源账号 `@liangyuwen996` → 目标账号 `@yuwenthf`。
+> 源账号 `@old_account` → 目标账号 `@new_account`。
 > 账号名已脱敏，数字是真的，每一条结论都能在下面的输出里对上。
 
 ## 场景
@@ -46,10 +46,10 @@
 ```
 ### Needs a look
 
-- `gone` https://x.com/Yjiani2003/status/<id> - This post is from a suspended account
-- `gone` https://x.com/Jackywine/status/<id> - You're unable to view this post
-- `gone` https://x.com/Alexjjang7/status/<id> - re-read on 2026-12-02: the post page renders no tweet
-- `gone` https://x.com/19Lin2020/status/<id> - re-read on 2026-12-02: the post page renders no tweet
+- `gone` https://x.com/post_author_a/status/<id> - This post is from a suspended account
+- `gone` https://x.com/post_author_b/status/<id> - You're unable to view this post
+- `gone` https://x.com/post_author_c/status/<id> - re-read on 2026-12-02: the post page renders no tweet
+- `gone` https://x.com/post_author_d/status/<id> - re-read on 2026-12-02: the post page renders no tweet
 ```
 
 ## 关键的一段：点击成功了，却被记成"失败"
@@ -84,8 +84,8 @@
 迁移期间 X 限流了。工具没有硬顶，而是停下、存盘、告诉你怎么办：
 
 ```
-[xm] 1/2 @onehopeA9      -> already_following (4.3s)
-[xm] 2/2 @alin_zone      -> followed (7.4s)
+[xm] 1/2 @follower_one      -> already_following (4.3s)
+[xm] 2/2 @follower_two      -> followed (7.4s)
 ...
 [xm] RATE LIMITED - stopped early, progress saved. Sorry, you are rate limited...
 [xm] Everything is resumable: rerun the same command later. Wait at

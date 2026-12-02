@@ -8,7 +8,7 @@ What `xm.py export following` writes:
 {
   "format": "x-migrate-following",
   "version": 1,
-  "source": "liangyuwen996",
+  "source": "old_account",
   "exportedAt": "2026-12-01T12:00:00Z",
   "count": 31,
   "users": [
@@ -16,7 +16,7 @@ What `xm.py export following` writes:
       "order": 1,
       "username": "alpha_account",
       "name": "Falitata",
-      "id": "1788860050087530496",
+      "id": "1000000000000000001",
       "followers": 17213,
       "verified": true,
       "protected": false
@@ -37,7 +37,7 @@ What `xm.py export bookmarks` writes:
 
 ```csv
 saved_order,id,url,created,author_username,author_name,text
-1,2127354445839417563,https://x.com/EthanWanderss/status/2127354445839417563,2026-11-30T10:49:58.000Z,EthanWanderss,,
+1,1000000000000000002,https://x.com/post_author/status/1000000000000000002,2026-11-30T10:49:58.000Z,post_author,,
 ```
 
 The importer needs `id` and `url`; `created`, `author_username` and `text` are

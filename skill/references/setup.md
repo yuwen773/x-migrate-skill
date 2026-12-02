@@ -70,9 +70,9 @@ python scripts/xm.py profiles
 Output looks like:
 
 ```
-78B47C31...  x-tabs=2  @liangyuwen996 (yuwen @liangyuwen996)
+78B47C31...  x-tabs=2  @old_account (yuwen @old_account)
       5629A81E  https://x.com/home
-BEE26099...  x-tabs=1  @yuwenthf (yuwen @yuwenthf)
+BEE26099...  x-tabs=1  @new_account (yuwen @new_account)
       632D3B4E  https://x.com/explore
 ```
 
